@@ -1,0 +1,1 @@
+Civil 3D MCP Unified · [Repository](https://github.com/michaelwachter20/civil3d-mcp-unified) · [Issues](https://github.com/michaelwachter20/civil3d-mcp-unified/issues) · MIT licence · Not affiliated with Autodesk. Autodesk, AutoCAD and Civil 3D are trademarks of Autodesk, Inc.
