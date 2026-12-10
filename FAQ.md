@@ -13,6 +13,16 @@ approval in the AI app first. See [Staying in Control](Staying-in-Control).
 `UNDO 1` takes back its last change. You can also ask the AI to undo its changes; it only undoes its own, and asks
 first if you worked in the drawing after them.
 
+**Can the AI save my drawing or write files somewhere I don't know about?**
+Its own tools write only inside the folders you allow (`CIVIL3D_FILE_ROOTS`). An AutoCAD command that writes a file
+anywhere else (SAVEAS, WBLOCK, EXPORT, ...) first opens a window in Civil 3D showing the path, and runs only if you
+click **Allow**. Whether it saves your drawing at all is up to you: tell it your rule (for example "never save
+unless I ask") and it keeps it as a standing preference.
+
+**Will the PDF it publishes be the right size and scale?**
+Each page goes on the paper of its layout's size, and the finished PDF is read back and checked: paper, plot scale,
+page size and empty pages. Anything off comes with a warning, and your layouts' page setups are never changed.
+
 **Will it move my survey points?**
 The AI is told never to move, explode or edit COGO points or survey data unless you explicitly ask. Point labels can
 be moved on their own. Making new points (other than importing a point file) opens a window in Civil 3D that only

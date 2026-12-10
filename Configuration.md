@@ -18,6 +18,8 @@ every setting is in the README's
 | `CIVIL3D_FOLLOW_VIEW` | `true` | `false` keeps the view where it is after changes (`C3DMCPFOLLOW` switches it while running) |
 | `CIVIL3D_BACKUP_KEEP` | `5` | DWG backups kept per drawing |
 | `CIVIL3D_MCP_PORT` | first free of 8080-8089 | A fixed port for this Civil 3D |
+| `CIVIL3D_POINT_CREATION` | `ask` | Making COGO points other than from a file: `ask` (a window you answer), `off` (always refused), `allow` (no window; unattended tests only) |
+| `CIVIL3D_FILE_WRITE_COMMANDS` | `ask` | AutoCAD commands that write files (SAVEAS, WBLOCK, EXPORT, ...): `ask`, `off` or `allow`, as above |
 
 ## MCP server (AI side)
 

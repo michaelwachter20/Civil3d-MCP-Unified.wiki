@@ -16,7 +16,10 @@ its model.
 - "Earthwork between EG and FG along this alignment every 25 ft, with mass ordinates."
 - "Trace the flow path from this point and estimate the peak runoff with the Rational Method."
 - "Size the storm network for a 10-year storm and check the velocities."
-- "Publish the plan/profile sheets to PDF."
+- "PI table for Main Street, and export it with its profiles to LandXML."
+- "Pavement and base quantities from the corridor."
+- "Compare the as-built surface with design on a 10 ft grid: how far off is it, at 95 %?"
+- "Publish the plan/profile sheets to PDF." (each page's paper and scale are checked in the finished file)
 - "Move the point labels so they don't overlap, and save that as a script I can rerun."
 
 More, by job area, on [What You Can Ask](What-You-Can-Ask).

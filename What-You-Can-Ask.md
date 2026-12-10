@@ -24,12 +24,21 @@ parameters and workflows are in
 `civil3d_sight_distance`, `civil3d_corridor`, `civil3d_assembly`, `civil3d_section`
 
 - "Give me the geometry report for Main Street: tangents, curves, spirals."
+- "PI table for Main Street: stations, deflections, radii, tangents, PC and PT."
 - "What's the station and offset of this point from the centerline?"
 - "Check the FG profile's K-values for 45 mph."
+- "Compare the as-built profile with the design profile every 25 ft."
 - "Add a station equation at 12+50."
+- "Put a 25 ft curb return between Main Street at 3+60 and Oak Avenue at 1+40, 12 ft off each centerline."
+- "Export Main Street and its profiles to LandXML."
 - "Check superelevation runoff lengths with 12 ft lanes."
 - "Rebuild the corridor and give me its volumes."
+- "What does the corridor's design section look like at 4+00?"
+- "Pavement and base quantities from the corridor."
 - "Create section views for the sample line group."
+
+Curb returns are Civil 3D connected alignments, tied to both roads; the API can't create intersection objects. The
+PI table works out every PI from the alignment's pieces, spiral groups and angle points included.
 
 The design checks follow AASHTO's *Green Book* (2018) and say which criterion they used; your project's own criteria
 govern.
@@ -39,11 +48,17 @@ govern.
 `civil3d_surface`, `civil3d_grading`, `civil3d_slope_analysis`
 
 - "Elevation range, area and triangle count of EG."
+- "What's the slope at this point, and which way does the ground fall?"
 - "Sample EG every 10 ft along this line."
 - "Cut and fill between EG and FG, and inside this polygon."
+- "How much of the pond surface is above and below elevation 100?"
+- "What is EG built from?"
 - "Slope analysis of the pond surface by range."
 - "Drape this feature line on FG."
-- "Compare the as-built surface with design and show me where it's off by more than 0.1 ft."
+- "Compare the as-built surface with design on a 10 ft grid and show me where it's off by more than 0.1 ft."
+
+The as-built checks give the mean, RMSE and worst spots, plus the 95 % accuracy figures (1.96 x RMSE, the NSSDA /
+ASPRS vertical figure, and the distance 95 % of the samples are within).
 
 ## Points, survey and COGO
 
@@ -52,6 +67,7 @@ govern.
 - "Import this point file with the PNEZD (comma delimited) format."
 - "How many points are in each point group?"
 - "Inverse between points 101 and 205."
+- "Add a setup on point 1, instrument height 5.25, backsighting point 2 at 0°."
 - "Solve this curve: radius 500, delta 23°."
 - "Georeference report: convergence and combined factor at the site."
 
@@ -62,6 +78,8 @@ govern.
 - "Check cover, slope and velocity on the storm network."
 - "Size the storm pipes for a 10-year storm with catalog parts."
 - "Hydraulic grade line for the network."
+- "Build this water main as a pressure network from this table of pipes."
+- "Cover on the water main: least and most."
 - "Trace the flow path from here and estimate peak runoff."
 - "Stage-storage table for the basin surface."
 
@@ -77,7 +95,11 @@ govern.
 `civil3d_qc`, `civil3d_quantity_takeoff`, `civil3d_cost_estimation`, `civil3d_standards`
 
 - "Run a QC check of the drawing and write a report."
+- "Check the corridor: is anything built but empty?"
 - "Earthwork by sections between EG and FG along Main Street every 25 ft, with mass ordinates."
+- "Compute materials for EG against FG on the sample lines."
+- "How close do the swept paths come to the curbs and poles?" (Vehicle Tracking paths on `ATR*` layers, or any
+  layers you name)
 - "Pipe lengths by size for the sanitary network."
 - "Check layer names and lineweights against our standards and fix what's wrong."
 - "Which objects are missing labels?"
@@ -88,7 +110,14 @@ govern.
 
 - "Publish these layouts to PDF."
 - "Change the viewport scale on sheet C-104 to 1\" = 20'."
+- "List the view frames and tell me if any part of the alignment isn't on a sheet."
 - "Sync the out-of-date data shortcuts."
+
+Every published PDF is checked after it's written: each page's paper and plot scale, its size read back from the
+file, and pages that came out empty. A sheet not at 1:1, on another paper or cut off gets a warning. The layouts'
+own page setups are never changed. Sheets on different paper sizes or rotations go in separate PDFs: one PDF from
+Civil 3D holds one paper. View frames can be read and checked, but only Civil 3D's Create View Frames wizard makes
+them.
 
 ## Help with Civil 3D itself
 

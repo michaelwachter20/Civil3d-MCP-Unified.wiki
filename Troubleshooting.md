@@ -33,6 +33,8 @@ at `%LOCALAPPDATA%\Civil3DMcpPlugin\plugin.log`.
 | `CIVIL3D.SESSION_REQUIRED` | Several Civil 3D windows have the connection on. | Tell the AI which session number (on the ribbon tab) to use. |
 | `CIVIL3D.HOST_BUSY` or "Request timed out" | You're inside a command, so AI requests are waiting. | Finish the command or press Esc. |
 | `CIVIL3D.APPROVAL_REQUIRED` | The action needs your approval. | The AI should preview it and ask. A token stops working when the parameters, drawing or session change. |
+| `CIVIL3D.USER_DECLINED` | You clicked "Don't allow" in a Civil 3D window (making points, a command that writes a file), or didn't answer within 50 seconds. Nothing ran. | If you do want it, say so in the chat; the same question isn't asked again for 30 seconds after a no. |
+| `CIVIL3D.SANDBOX_VIOLATION` | The script or command does something the guardrails block. Nothing ran. | The message says what and usually how to do it safely. |
 
 ## Other messages
 
@@ -46,7 +48,20 @@ at `%LOCALAPPDATA%\Civil3DMcpPlugin\plugin.log`.
 **An answer says it was cut**: the rest is kept; the AI reads it with `civil3d_report`.
 
 **A call's outcome is "unknown"**: no answer came back, so the change may or may not have happened. Check the
-drawing before anything else; don't just send it again.
+drawing before anything else; don't just send it again. `civil3d_health` lists the last five calls that finished
+after the server stopped waiting (`finishedAfterCallerLeft`), so the AI can tell whether a long change went in.
+
+**"Not undoing: after the AI's last change came ..."**: you (or something else) worked in the drawing after the AI's
+change, and undoing past that would undo it too. Use Ctrl+Z yourself, or tell the AI it may force the undo.
+
+**An undo answer says `ok: false`**: some objects the AI added are still there, or some it erased aren't back.
+Check the drawing (Ctrl+Z history, or ask the AI to look) before going on.
+
+**A PDF came with warnings**: read them before using the PDF. They say when a sheet isn't at 1:1, went on another
+paper, is cut off, came out empty, or when the page count doesn't match.
+
+**The drawing is open read-only** (`civil3d_drawing action=info` says `readOnly`): someone else has it open, or the
+file is read-only. Changes can only be kept with Save As under a new name.
 
 **A command waits on a dialog**: some actions (Storm and Sanitary Analysis, data shortcut sync) open a Civil 3D
 dialog and wait until you close it, up to 30 minutes.

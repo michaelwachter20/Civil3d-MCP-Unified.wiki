@@ -17,7 +17,9 @@ C# that writes and AutoCAD commands need the **Edit + C#** permission level on t
 
 The AI first looks for a saved script and for a proven **skill** (a documented, tested way of doing a task). It
 adapts one of those rather than starting from scratch. When code doesn't compile, the error comes with hints such as
-the closest member name or the missing namespace.
+the closest member name or the missing namespace; when it fails while running, the error names the call that threw
+("thrown by setting Viewport.On"), not only the line. Code that changes an object it opened only for reading is
+refused before it runs, with the fix: open it for write, or call `UpgradeOpen()` first.
 
 ## AutoCAD commands
 
@@ -27,6 +29,9 @@ the closest member name or the missing namespace.
   (`{"handle": "5687F"}`); for "Select objects" it gives a list of handles then `""`.
 - **Dialogs.** For a command that opens a settings dialog, the AI can name the dialog and the button to press
   (`dialog: { title, press }`), so the command finishes without you clicking OK.
+- **Files.** A command that writes a file (SAVEAS, WBLOCK, EXPORT, DXFOUT, PLOT to a file, ...) first asks you in a
+  window in Civil 3D that shows the path; see [Staying in Control](Staying-in-Control#commands-that-write-files).
+- **System variables** the command changed are listed in the answer, since undo doesn't put them back.
 
 ## Saved scripts
 
