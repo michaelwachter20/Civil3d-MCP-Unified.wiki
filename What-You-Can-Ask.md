@@ -29,16 +29,23 @@ parameters and workflows are in
 - "Check the FG profile's K-values for 45 mph."
 - "Compare the as-built profile with the design profile every 25 ft."
 - "Add a station equation at 12+50."
-- "Put a 25 ft curb return between Main Street at 3+60 and Oak Avenue at 1+40, 12 ft off each centerline."
+- "Put a 25 ft curb return between Main Street at 3+60 and Oak Avenue at 1+40, 12 ft off each centerline, with 5 ft
+  overlaps."
+- "Make that a three-centred return instead: 60 / 25 / 60 ft, with 10 ft end arcs."
 - "Export Main Street and its profiles to LandXML."
 - "Check superelevation runoff lengths with 12 ft lanes."
 - "Rebuild the corridor and give me its volumes."
 - "What does the corridor's design section look like at 4+00?"
 - "Pavement and base quantities from the corridor."
-- "Create section views for the sample line group."
+- "Create section views for the sample line group, laid out by the Basic group plot style."
 
-Curb returns are Civil 3D connected alignments, tied to both roads; the API can't create intersection objects. The
-PI table works out every PI from the alignment's pieces, spiral groups and angle points included.
+Curb returns are Civil 3D connected alignments, tied to both roads; the API can't create intersection objects. A
+return is one arc or three-centred, and needs a straight overlap onto each road (Civil 3D refuses none). Spiral
+returns are set up in Civil 3D's own dialog. The PI table works out every PI from the alignment's pieces, spiral groups
+and angle points included.
+
+Section views are arranged by the group plot style you name (its arrangement and spacing between views); to change the
+layout, change or pick another plot style. The views move into place once the change is made.
 
 The design checks follow AASHTO's *Green Book* (2018) and say which criterion they used; your project's own criteria
 govern.
@@ -53,6 +60,8 @@ govern.
 - "Cut and fill between EG and FG, and inside this polygon."
 - "How much of the pond surface is above and below elevation 100?"
 - "What is EG built from?"
+- "Make a surface from this DEM; it's in latitude/longitude (LL83)." (Civil 3D moves it into the drawing's coordinate
+  system, so the drawing needs one set)
 - "Slope analysis of the pond surface by range."
 - "Drape this feature line on FG."
 - "Compare the as-built surface with design on a 10 ft grid and show me where it's off by more than 0.1 ft."
@@ -81,7 +90,13 @@ ASPRS vertical figure, and the distance 95 % of the samples are within).
 - "Build this water main as a pressure network from this table of pipes."
 - "Cover on the water main: least and most."
 - "Trace the flow path from here and estimate peak runoff."
+- "Set the curve number of catchment A-3 to 77."
 - "Stage-storage table for the basin surface."
+
+A pressure network built from a table joins pipe ends that meet and tells you the angle at each joint; where three or
+more ends meet it lists the spot, since that needs a tee or cross fitting. A catchment's curve number is the one its
+runoff method uses (SCS, SBUH or SWMM); a catchment on the rational or time-of-concentration method has none, and the
+AI says so rather than changing the method.
 
 ## Land
 
