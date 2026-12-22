@@ -68,8 +68,8 @@ Next: [Getting Started](Getting-Started).
 2. Reinstall the `.mcpb`, or point your client at the new `mcp-server` folder.
 3. Restart your AI app.
 
-**Update both parts together:** a plugin and a server from different versions refuse each other. Your preferences,
-skills, scripts and notes are kept. What changed in each version, including any folder moves, is in the
+**Update both parts together:** with different versions `civil3d_health` shows a warning, and requests the older plugin
+doesn't know are refused. Your preferences, skills, scripts and notes are kept. What changed in each version, including any folder moves, is in the
 [changelog](https://github.com/michaelwachter20/civil3d-mcp-unified/blob/main/CHANGELOG.md); coming from 2.x, read
 its "Upgrading from 2.x" list first.
 

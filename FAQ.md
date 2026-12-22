@@ -42,7 +42,8 @@ Yes. Each one that turns the connection on is a numbered session; the AI asks wh
 Any MCP client. Claude Desktop and Claude Code are the ones it's set up for; see [Installation](Installation).
 
 **Does the AI remember things between chats?**
-Yes, if you let it: your standing rules, lessons, skills and scripts are kept on your PC and sent to every new chat.
+Yes, if you let it: your standing rules, lessons, skills and scripts are kept on your PC, and the AI is told to read them at the
+start of every new chat.
 It asks you before saving any of it. See [Learning and Job Knowledge](Learning-and-Job-Knowledge).
 
 **Can I rerun something the AI did without the AI?**

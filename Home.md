@@ -57,8 +57,8 @@ Work that proves useful can be saved as a **named script** that the AI, or you w
 | [Configuration](Configuration) | The settings most people change |
 | [FAQ](FAQ) | Short answers to common questions |
 
-The full reference stays in the repository, checked on every build:
+The full reference stays in the repository:
 [README](https://github.com/michaelwachter20/civil3d-mcp-unified#readme),
-[every tool and action](https://github.com/michaelwachter20/civil3d-mcp-unified/blob/main/docs/tools.generated.md),
-[parameters and workflows](https://github.com/michaelwachter20/civil3d-mcp-unified/blob/main/docs/tools.md) and the
+[every tool and action](https://github.com/michaelwachter20/civil3d-mcp-unified/blob/main/docs/tools.generated.md)
+(generated from the code and checked on every build) and the
 [changelog](https://github.com/michaelwachter20/civil3d-mcp-unified/blob/main/CHANGELOG.md).

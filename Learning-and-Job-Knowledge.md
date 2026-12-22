@@ -16,7 +16,7 @@ Keep it on a local disk.
 | **Saved scripts** | | `civil3d\scripts\` | `civil3d_script`, `MCPRUN` |
 
 - **Every new chat starts informed:** your preferences, the good practices and the list of your skills go to the AI
-  when it connects.
+  with the `working_safely_in_civil3d` skill, which it is told to read first.
 - **This know-how stays general.** A preference, lesson, skill or script is refused when it names a job, a drawing
   file, a network path or a folder in your profile. The check finds names and paths, not meaning, so read what the
   assistant wants to save before you say yes.

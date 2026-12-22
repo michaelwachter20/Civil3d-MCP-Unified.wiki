@@ -20,7 +20,7 @@ at `%LOCALAPPDATA%\Civil3DMcpPlugin\plugin.log`.
 - `civil3d-mcp` is connected twice in the same AI app (for example the `.mcpb` extension *and* `claude mcp add`).
   Remove one.
 
-**The plugin and server refuse each other after an update**
+**`civil3d_health` shows a version warning, or a request is refused as unknown, after an update**
 - Update both parts together; see [Installation](Installation#updating).
 
 ## Error codes

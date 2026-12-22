@@ -5,9 +5,7 @@ recognise them in your AI app and ask for one by name when you want to.
 
 By default your AI app sees **one tool per job area**, each with an `action` parameter. The complete, always
 up-to-date list of every tool and action is
-[docs/tools.generated.md](https://github.com/michaelwachter20/civil3d-mcp-unified/blob/main/docs/tools.generated.md);
-parameters and workflows are in
-[docs/tools.md](https://github.com/michaelwachter20/civil3d-mcp-unified/blob/main/docs/tools.md).
+[docs/tools.generated.md](https://github.com/michaelwachter20/civil3d-mcp-unified/blob/main/docs/tools.generated.md).
 
 ## Connection and drawing
 
@@ -103,7 +101,10 @@ AI says so rather than changing the method.
 `civil3d_parcel`
 
 - "List the parcels with areas and perimeters."
-- "Move this lot line so lot 7 is 0.25 acres."
+- "Make parcels from these closed polylines."
+
+Sliding a lot line to a target area isn't possible from here: Civil 3D has no API for it. Use Parcel Layout Tools
+(Slide Line).
 
 ## Checks, quantities and cost
 
